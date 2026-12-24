@@ -1,0 +1,14 @@
+# Publish only the files the page needs at runtime.
+*
+.*
+!index.html
+!sw.js
+!LICENSE
+!robots.txt
+!sitemap.xml
+!src/
+!src/dist/
+!src/dist/**
+!src/public/
+!src/public/**
+.DS_Store

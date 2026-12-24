@@ -1,0 +1,195 @@
+/* First screen: the phrase card and the spectrogram that runs under it. */
+.landing {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(36px, 6vh, 76px) 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.focus-mode .landing {
+  display: none;
+}
+.landing-inner {
+  position: relative;
+  max-width: 1320px;
+  margin: auto;
+  padding-bottom: 316px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+  align-items: center;
+  pointer-events: none;
+}
+.landing-inner > * {
+  pointer-events: auto;
+}
+.landing-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 5.6vw, 5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.landing-story {
+  max-width: 34em;
+  margin: 24px 0 28px;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.landing-actions .button {
+  min-height: 50px;
+  padding: 12px 22px;
+  font-size: 16px;
+}
+.landing-demo {
+  padding: 24px clamp(18px, 2vw, 30px) 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--lift);
+}
+.landing-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 18px -12px;
+}
+.landing-language {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 550;
+}
+.landing-language:hover {
+  color: var(--ink);
+}
+.landing-language[aria-pressed='true'] {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.landing-phrase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 2px;
+  margin: 0 0 0 -8px;
+}
+.landing-word {
+  display: grid;
+  gap: 1px;
+  justify-items: center;
+  padding: 6px 8px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  line-height: 1.25;
+  transition: background 200ms;
+}
+.landing-word:hover {
+  background: var(--panel);
+}
+.landing-word.is-read {
+  background: var(--marker);
+  color: #12241a;
+}
+.landing-ipa {
+  font-family: 'Charis', serif;
+  font-size: 0.72em;
+  line-height: 1.4;
+  color: var(--green);
+}
+.landing-word.is-read .landing-ipa {
+  color: #0b4a2c;
+}
+.landing-hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.spectrogram {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 300px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.spectrogram:active {
+  cursor: grabbing;
+}
+@media (max-width: 900px) {
+  .landing {
+    padding: 28px 16px 0;
+  }
+  .landing-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 236px;
+  }
+  .landing-story {
+    font-size: 1rem;
+    margin: 16px 0 20px;
+  }
+  .spectrogram {
+    height: 220px;
+  }
+}
+@media print {
+  .landing {
+    display: none;
+  }
+}
+
+.landing-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: 10px;
+}
+.landing-foot .landing-hint {
+  margin: 0;
+}
+.landing-motion {
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-size: 13px;
+}
+.landing-motion:hover {
+  text-decoration: underline;
+}
+.landing-skip {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 24px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.landing-skip:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-motion {
+    display: none;
+  }
+}

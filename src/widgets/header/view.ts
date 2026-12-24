@@ -21,12 +21,12 @@ export function headerView(options: HeaderOptions): HTMLElement {
   const header = element('header', 'header');
   const brand = element('div', 'brand');
   const icon = element('img');
-  icon.src = '/favicon.svg';
+  icon.src = 'src/public/favicon.svg';
   icon.alt = '';
   icon.width = 36;
   icon.height = 36;
   const names = element('div');
-  names.append(element('h1', '', 'Text IPA'));
+  names.append(element('strong', 'brand-name', 'Text IPA'));
   brand.append(icon, names);
   const tools = element('div', 'header-tools');
   tools.append(

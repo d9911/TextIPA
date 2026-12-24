@@ -1,37 +1,30 @@
+# Dependencies and local configuration
 node_modules/
-/examples/cable-es.json
-examples/text-ipa-library.json
-# Personal reading scripts.
-/examples/raid-81605zq-ru-es.json
-/examples/*
-!/examples/hello-multilingual.json
-!/examples/kolobok-es-ru.json
-dist/
-coverage/
-.DS_Store
-*.log
+package-lock.json
+yarn.lock
 .env
 .env.*
 !.env.example
-yarn.lock
-# Keep npm dependency versions reproducible.
-!package-lock.json
-public/LICENSE
 
-# Local browser verification artifacts.
-output/playwright/
+# Personal reading scripts: only the public examples are versioned.
+/examples/*
+!/examples/hello-multilingual.json
+!/examples/kolobok-es-ru.json
 
-# Generated diagnostics, local caches and editor/OS metadata.
-output/
+# Old notes, screenshots and builds stay on this computer. src/dist/ is versioned: the published page loads it.
+/docs/archive/
+/dist/
+/output/
+
+# Generated diagnostics and local caches
+coverage/
 .cache/
 .vite/
+.wrangler/
 *.tsbuildinfo
-.idea/
-.vscode/
-Icon[[:cntrl:]]
-Thumbs.db
-Desktop.ini
-# Personal recordings and downloaded archives do not belong in the source repository.
+*.log
+
+# Personal recordings and downloaded archives
 *.wav
 *.mp3
 *.m4a
@@ -40,11 +33,10 @@ Desktop.ini
 *.zip
 *.tar.gz
 
-# Working documentation and QA artifacts stay local; only public README previews are versioned.
-/docs/*
-!/docs/images/
-/docs/images/*
-!/docs/images/app.jpg
-!/docs/images/reader-line.jpg
-
-package-lock.json
+# Editor and operating-system metadata
+.idea/
+.vscode/
+.DS_Store
+Icon[[:cntrl:]]
+Thumbs.db
+Desktop.ini

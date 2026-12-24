@@ -3,14 +3,14 @@
 help:
 	@echo "make/start/s/S: install, build and run; dev: development; init: dependencies; check: types, tests, format; build: production assets; format: Prettier"
 init:
-	node scripts/start.ts --init
+	node src/tools/start.ts --init
 start s S:
-	node scripts/start.ts --production
+	node src/tools/start.ts --production
 dev:
-	node scripts/start.ts
-check:
+	node src/tools/start.ts
+check: init
 	npm run check
-build:
+build: init
 	npm run build
-format:
+format: init
 	npm run format

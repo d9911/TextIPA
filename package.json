@@ -1,7 +1,7 @@
 {
   "name": "text-ipa",
-  "version": "0.1.0",
-  "description": "Local multilingual IPA voiceover rehearsal workspace written in TypeScript",
+  "version": "1.0.0",
+  "description": "Text IPA: IPA above every word and phrase-by-phrase voiceover rehearsal in Spanish, English and Russian",
   "keywords": [
     "ipa",
     "phonetics",
@@ -20,24 +20,17 @@
   "author": {
     "name": "Denis Gutsuliak (d9911.org)",
     "email": "admin@d9911.org",
-    "url": "https://t.me/d9911/"
+    "url": "https://d9911.org/"
   },
-  "contributors": [
-    {
-      "name": "Denis Gutsuliak",
-      "email": "admin@d9911.org",
-      "url": "https://t.me/d9911/"
-    }
-  ],
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
-    "dev": "node scripts/start.ts",
-    "start": "node scripts/start.ts --production",
-    "init": "node scripts/start.ts --init",
-    "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.ts",
-    "check": "npm run typecheck && npm test && npm run format:check",
-    "build": "npm run typecheck && node scripts/build.ts",
+    "dev": "node src/tools/start.ts",
+    "start": "node src/tools/start.ts --production",
+    "init": "node src/tools/start.ts --init",
+    "typecheck": "tsc --noEmit -p src",
+    "test": "node --test \"src/tests/*.test.ts\"",
+    "check": "npm run typecheck && npm test && npm run format:check && node .github/scripts/check-site.mjs",
+    "build": "npm run typecheck && node src/tools/build.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -47,5 +40,24 @@
     "typescript": "7.0.2",
     "prettier": "3.9.10",
     "@types/node": "24.19.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d9911/TextIPA.git"
+  },
+  "homepage": "https://d9911.github.io/TextIPA/",
+  "bugs": {
+    "url": "https://github.com/d9911/TextIPA/issues"
+  },
+  "prettier": {
+    "tabWidth": 2,
+    "useTabs": false,
+    "singleQuote": true,
+    "semi": true,
+    "printWidth": 160,
+    "trailingComma": "all",
+    "arrowParens": "always",
+    "bracketSpacing": true,
+    "endOfLine": "lf"
   }
 }

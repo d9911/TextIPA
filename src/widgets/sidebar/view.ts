@@ -94,7 +94,7 @@ export function sidebarView(options: SidebarOptions): HTMLElement {
   sidebar.append(list, action('≡', copy.examples, options.examples));
   const footer = element('div', 'sidebar-footer');
   const license = element('a', 'text-link', copy.license);
-  license.href = '/LICENSE';
+  license.href = 'LICENSE';
   license.target = '_blank';
   license.rel = 'noopener';
   footer.append(element('span', 'engine-state', options.engine), element('span', 'muted small', copy.privacy), license);

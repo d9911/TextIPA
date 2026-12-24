@@ -25,7 +25,6 @@ body.focus-mode .sidebar {
 }
 .sidebar-heading .eyebrow {
   margin: 0;
-  letter-spacing: 1px;
 }
 .sidebar-heading-label {
   flex: 1;
@@ -48,7 +47,7 @@ body.focus-mode .sidebar {
   display: block;
   max-width: 100%;
   overflow: hidden;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--green);
 }
@@ -138,14 +137,14 @@ body.focus-mode .sidebar {
 }
 .project-entry small {
   grid-column: 2;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--muted);
 }
 .project-lang {
   display: grid;
   place-items: center;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--green);
 }
@@ -206,15 +205,14 @@ body.sidebar-collapsed .sidebar {
   padding: 0;
 }
 .sidebar-collapsed .project-lang {
-  font-size: 10px;
+  font-size: 12px;
 }
 @media (max-width: 760px) {
   body .sidebar {
     padding: 10px 8px;
   }
   .sidebar-heading .eyebrow {
-    font-size: 9px;
-    letter-spacing: 0.4px;
+    font-size: 12px;
   }
   .sidebar .sidebar-action:not(.sidebar-toggle) {
     gap: 6px;
@@ -222,7 +220,7 @@ body.sidebar-collapsed .sidebar {
   }
   .sidebar-label,
   .project-entry strong {
-    font-size: 11px;
+    font-size: 12px;
   }
   .sidebar .project-entry {
     gap: 3px 6px;

@@ -3,18 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1e3932" />
-    <meta name="description" content="A local TypeScript workspace for multilingual voiceover rehearsal, IPA, pauses and pronunciation notes." />
-    <meta name="application-name" content="Text IPA" />
+    <title>Text IPA</title>
+    <meta
+      name="description"
+      content="IPA above every word and phrase-by-phrase voiceover rehearsal in Spanish, English and Russian. Free, private, works offline."
+    />
+    <meta name="theme-color" content="#f6f9f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1813" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="author" content="Denis Gutsuliak" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://d9911.github.io/TextIPA/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Text IPA: sound first, then record" />
+    <meta property="og:description" content="IPA above every word and phrase-by-phrase voiceover rehearsal in Spanish, English and Russian." />
+    <meta property="og:url" content="https://d9911.github.io/TextIPA/" />
+    <meta property="og:image" content="https://d9911.github.io/TextIPA/src/public/social.jpg" />
+    <meta property="og:image:alt" content="Text IPA: a Spanish phrase with IPA above every word and its spectrogram" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="src/public/favicon.svg" />
+    <link rel="apple-touch-icon" href="src/public/icons/apple-touch-icon.png" />
+    <meta name="application-name" content="Text IPA" />
     <meta name="apple-mobile-web-app-title" content="Text IPA" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Text IPA · Voiceover studio</title>
+    <link rel="manifest" href="src/public/manifest.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Text IPA",
+        "url": "https://d9911.github.io/TextIPA/",
+        "description": "IPA above every word and phrase-by-phrase voiceover rehearsal in Spanish, English and Russian.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["en", "ru", "es"],
+        "author": { "@type": "Person", "name": "Denis Gutsuliak", "url": "https://d9911.org/" }
+      }
+    </script>
+    <link rel="stylesheet" href="src/public/fonts/fonts.css" />
+    <link rel="stylesheet" href="src/dist/app.css" />
+    <script defer src="src/dist/app.js"></script>
   </head>
   <body>
     <div id="app"></div>
-    <script type="module" src="/src/app/main.ts"></script>
+    <noscript>Text IPA needs JavaScript.</noscript>
   </body>
 </html>

@@ -1,4 +1,4 @@
-import type { ExampleFile } from '../../types/api.ts';
+import { listExampleFiles, readExampleFile } from '../../infrastructure/examples.ts';
 import type { Copy } from '../../i18n/locales.ts';
 import { button, dialog, element } from '../../shared/ui/controls.ts';
 
@@ -11,11 +11,7 @@ export function showExamples(copy: Copy, importFiles: (files: File[]) => void, e
   view.dialog.showModal();
   const controller = new AbortController();
   view.dialog.addEventListener('close', () => controller.abort());
-  void fetch('/api/examples', { signal: controller.signal })
-    .then(async (response) => {
-      if (!response.ok) throw new Error('INVALID_FILE');
-      return response.json() as Promise<ExampleFile[]>;
-    })
+  void listExampleFiles(controller.signal)
     .then((files) => {
       status.textContent = files.length ? '' : copy.examplesEmpty;
       status.hidden = files.length > 0;
@@ -24,11 +20,7 @@ export function showExamples(copy: Copy, importFiles: (files: File[]) => void, e
           '',
           () => {
             entry.disabled = true;
-            void fetch('/api/examples/file?name=' + encodeURIComponent(file.name), { signal: controller.signal })
-              .then(async (response) => {
-                if (!response.ok) throw new Error('INVALID_FILE');
-                return response.text();
-              })
+            void readExampleFile(file.name, controller.signal)
               .then((text) => {
                 view.dialog.close();
                 importFiles([new File([text], file.name, { type: file.name.endsWith('.json') ? 'application/json' : 'text/plain' })]);
