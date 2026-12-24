@@ -40,3 +40,4 @@ coverage/
 Icon[[:cntrl:]]
 Thumbs.db
 Desktop.ini
+package-lock.json
