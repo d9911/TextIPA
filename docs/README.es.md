@@ -143,7 +143,7 @@ src/tests/            pruebas
 
 ## Autor y licencias
 
-© 2026 <a href="https://d9911.org/">Denis Gutsuliak</a>. El archivo <a href="../LICENSE">LICENSE</a> contiene el texto de la GNU GPL v3 y las condiciones adicionales del autor: se permiten el uso privado y el aprendizaje; para publicar o dar un uso comercial hace falta el permiso escrito del autor.
+© 2026–2027 <a href="https://d9911.org/">Denis Gutsuliak</a>. El archivo <a href="../LICENSE">LICENSE</a> contiene el texto de la GNU GPL v3 y las condiciones adicionales del autor: se permiten el uso privado y el aprendizaje; para publicar o dar un uso comercial hace falta el permiso escrito del autor.
 
 Las obras independientes incluidas conservan sus licencias: <a href="../src/public/espeak/README.md">eSpeak NG</a> (GNU GPL v3 o posterior); las fuentes Charis, Onest y Yeseva One (SIL OFL 1.1, archivo <code>OFL.txt</code> en <a href="../src/public/fonts">src/public/fonts</a>).
 
